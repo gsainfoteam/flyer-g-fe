@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { fromSeoulInput, getSeoulParts, toSeoulDateInputValue } from "@/shared/lib/datetime";
 import {
   INFO_BAR_GAP,
@@ -6,6 +6,7 @@ import {
   TV_STAGE_PADDING,
   TV_STAGE_HEIGHT,
 } from "@/entities/poster/ui/stage-metrics";
+import snowmanUrl from "./snowman.svg";
 import "./stage-snow.css";
 
 /**
@@ -42,6 +43,22 @@ function isSnowSeason(now: Date) {
   return month === 12 || month === 1;
 }
 
+// 한 번 배치한 눈송이는 포스터나 시계가 갱신돼도 같은 궤도로 계속 내린다.
+const snowflakes = Array.from({ length: 128 }, () => {
+  const depth = Math.random();
+  const size = 2 + depth * 5;
+  const duration = 35 - depth * 19 + Math.random() * 5;
+  return {
+    left: `${Math.random() * 100}%`,
+    width: size,
+    height: size,
+    opacity: 0.28 + depth * 0.48,
+    animationDuration: `${duration}s`,
+    animationDelay: `${-Math.random() * duration}s`,
+    "--drift": `${Math.random() * 80 - 40}px`,
+  };
+});
+
 function SeasonalSnow() {
   const [visible, setVisible] = useState(() => isSnowSeason(new Date()));
 
@@ -64,8 +81,12 @@ function SeasonalSnow() {
     <div
       aria-hidden="true"
       className="stage-snow pointer-events-none absolute inset-x-0 bottom-full overflow-hidden"
-      style={{ height: TV_STAGE_HEIGHT - INFO_BAR_HEIGHT }}
+      style={{ "--snow-height": `${TV_STAGE_HEIGHT - INFO_BAR_HEIGHT}px`, height: "var(--snow-height)" } as CSSProperties}
     >
+      {snowflakes.map((style, index) => (
+        <span key={index} className="stage-snowflake" style={style} />
+      ))}
+      <img src={snowmanUrl} alt="" width={56} height={70} className="absolute right-4 bottom-2" />
       <svg className="absolute inset-x-0 bottom-0 h-6 w-full" viewBox="0 0 960 24" preserveAspectRatio="none">
         <path fill="#f0f7fc" d="M0 12 Q13 5 30 8 T65 12 Q80 12 96 16 T142 17 Q162 18 176 13 T214 11 Q235 16 261 14 T310 18 Q337 21 367 14 T411 10 Q429 7 449 12 T500 17 Q528 15 548 18 T601 15 Q620 8 643 11 T683 13 Q701 9 720 14 T770 18 Q799 20 818 12 T862 8 Q878 6 901 12 T941 12 Q952 10 960 11 V24 H0Z" />
       </svg>
