@@ -6,6 +6,7 @@ import {
   TV_STAGE_PADDING,
   TV_STAGE_HEIGHT,
 } from "@/entities/poster/ui/stage-metrics";
+import snowmanUrl from "./snowman.svg";
 import "./stage-snow.css";
 
 /**
@@ -66,6 +67,7 @@ function SeasonalSnow() {
       className="stage-snow pointer-events-none absolute inset-x-0 bottom-full overflow-hidden"
       style={{ height: TV_STAGE_HEIGHT - INFO_BAR_HEIGHT }}
     >
+      <img src={snowmanUrl} alt="" width={56} height={70} className="absolute right-4 bottom-2" />
       <svg className="absolute inset-x-0 bottom-0 h-6 w-full" viewBox="0 0 960 24" preserveAspectRatio="none">
         <path fill="#f0f7fc" d="M0 12 Q13 5 30 8 T65 12 Q80 12 96 16 T142 17 Q162 18 176 13 T214 11 Q235 16 261 14 T310 18 Q337 21 367 14 T411 10 Q429 7 449 12 T500 17 Q528 15 548 18 T601 15 Q620 8 643 11 T683 13 Q701 9 720 14 T770 18 Q799 20 818 12 T862 8 Q878 6 901 12 T941 12 Q952 10 960 11 V24 H0Z" />
       </svg>
